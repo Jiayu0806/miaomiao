@@ -1,0 +1,925 @@
+```html id="y6q9we"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brazil Economic Outlook 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#07111f;
+    color:#f8fafc;
+    overflow-x:hidden;
+}
+
+body::-webkit-scrollbar{
+    width:10px;
+}
+
+body::-webkit-scrollbar-thumb{
+    background:#38bdf8;
+    border-radius:10px;
+}
+
+header{
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero{
+    animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.hero h2{
+    font-size:2rem;
+    color:#38bdf8;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:850px;
+    margin:auto;
+    color:#cbd5e1;
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 40px;
+    border-radius:50px;
+    text-decoration:none;
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    color:white;
+    font-weight:700;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(56,189,248,0.35);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(8,15,30,0.92);
+    backdrop-filter:blur(12px);
+
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+
+    padding:20px;
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav a{
+    color:#e2e8f0;
+    text-decoration:none;
+    margin:10px 20px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+section{
+    padding:100px 10%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.title h2{
+    font-size:3rem;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.title p{
+    max-width:850px;
+    margin:auto;
+    color:#94a3b8;
+    line-height:1.8;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    padding:45px;
+    text-align:center;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.stat-card:hover{
+    transform:translateY(-10px);
+    border-color:#38bdf8;
+    box-shadow:0 15px 35px rgba(56,189,248,0.15);
+}
+
+.stat-card h3{
+    font-size:3.5rem;
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    overflow:hidden;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#38bdf8;
+    box-shadow:0 15px 35px rgba(56,189,248,0.15);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:30px;
+}
+
+.card-content h3{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+.card-content p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+.chart-box{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:28px;
+}
+
+.timeline{
+    display:grid;
+    gap:25px;
+}
+
+.timeline-box{
+    background:rgba(255,255,255,0.04);
+    border-left:5px solid #38bdf8;
+    border-radius:20px;
+    padding:30px;
+}
+
+.timeline-box h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.banner{
+    background:
+    linear-gradient(135deg,#0f172a,#1e3a8a);
+
+    padding:90px;
+    border-radius:35px;
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.banner h2{
+    font-size:3rem;
+    margin-bottom:25px;
+}
+
+.banner p{
+    max-width:850px;
+    margin:auto;
+    color:#dbeafe;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.video iframe{
+    width:100%;
+    height:550px;
+    border:none;
+    border-radius:28px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.sources{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.source-card{
+    background:rgba(255,255,255,0.04);
+    border-radius:22px;
+    padding:30px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.source-card h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.source-card a{
+    color:#cbd5e1;
+    word-break:break-all;
+}
+
+footer{
+    background:#020617;
+    padding:70px 10%;
+    margin-top:80px;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.footer-grid h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.footer-grid p,
+.footer-grid a{
+    color:#94a3b8;
+    text-decoration:none;
+    display:block;
+    margin-bottom:10px;
+}
+
+.copy{
+    text-align:center;
+    margin-top:40px;
+    color:#64748b;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.hero h2{
+font-size:1.4rem;
+}
+
+.video iframe{
+height:300px;
+}
+
+.banner{
+padding:50px 25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="hero">
+
+<h1>Brazil Economic Outlook 2026</h1>
+
+<h2>Growth, Inflation, Innovation & Future Challenges</h2>
+
+<p>
+A professional analysis of Brazil’s recent economic performance, inflation trends,
+international trade, technological innovation and future development opportunities.
+</p>
+
+<a href="#overview" class="btn">Explore Economy</a>
+
+</div>
+
+</header>
+
+<nav>
+
+<a href="#overview">Overview</a>
+
+<a href="#growth">GDP</a>
+
+<a href="#inflation">Inflation</a>
+
+<a href="#sectors">Sectors</a>
+
+<a href="#trade">Trade</a>
+
+<a href="#future">Future</a>
+
+<a href="#sources">Sources</a>
+
+</nav>
+
+<section id="overview" class="fade">
+
+<div class="title">
+
+<h2>Brazil Economic Overview</h2>
+
+<p>
+Brazil remains the largest economy in Latin America, driven by agribusiness,
+energy, mining, technology and international trade.
+</p>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h3>US$2.19T</h3>
+
+<p>Estimated GDP in 2024</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>214M</h3>
+
+<p>Population</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>5%</h3>
+
+<p>Inflation Rate</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>10.5%</h3>
+
+<p>Selic Interest Rate</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="growth" class="fade">
+
+<div class="title">
+
+<h2>GDP Growth Timeline</h2>
+
+<p>
+Brazil experienced strong recovery after the pandemic, supported by agriculture,
+exports and commodity markets.
+</p>
+
+</div>
+
+<div class="timeline">
+
+<div class="timeline-box">
+
+<h3>2020</h3>
+
+<p>
+Pandemic recession affected businesses, employment and economic growth.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h3>2021</h3>
+
+<p>
+Economic recovery accelerated due to reopening and commodity exports.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h3>2022</h3>
+
+<p>
+Agribusiness and mining boosted GDP performance.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h3>2023</h3>
+
+<p>
+Strong soybean harvest and exports strengthened the economy.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h3>2024-2026</h3>
+
+<p>
+High interest rates and inflation pressures continue challenging growth.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="inflation" class="fade">
+
+<div class="title">
+
+<h2>Inflation & Interest Rates</h2>
+
+<p>
+Brazil’s central bank uses the Selic interest rate to control inflation and stabilize the economy.
+</p>
+
+</div>
+
+<div class="chart-box">
+
+<canvas id="economyChart"></canvas>
+
+</div>
+
+</section>
+
+<section id="sectors" class="fade">
+
+<div class="title">
+
+<h2>Main Economic Sectors</h2>
+
+<p>
+Brazil's economy is diversified across agriculture, mining, industry, energy and technology.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Agribusiness</h3>
+
+<p>
+Brazil is one of the world’s largest exporters of soybeans, corn and meat products.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Technology</h3>
+
+<p>
+Fintechs and startups such as Nubank are transforming Brazil’s digital economy.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Energy</h3>
+
+<p>
+Brazil leads in renewable energy through hydropower, biofuels and solar expansion.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="trade" class="fade">
+
+<div class="banner">
+
+<h2>Brazil & International Trade</h2>
+
+<p>
+China remains Brazil’s largest trading partner, especially in soybeans, iron ore and energy exports.
+International trade continues to shape Brazil’s economic future.
+</p>
+
+<a href="#future" class="btn">View Future Outlook</a>
+
+</div>
+
+</section>
+
+<section class="video fade">
+
+<div class="title">
+
+<h2>Brazil Economy Documentary</h2>
+
+<p>
+An overview of Brazil’s economic development, trade and innovation.
+</p>
+
+</div>
+
+<iframe
+src="https://www.youtube.com/embed/1kUE0BZtTRc"
+allowfullscreen>
+</iframe>
+
+</section>
+
+<section id="future" class="fade">
+
+<div class="title">
+
+<h2>Future Challenges & Opportunities</h2>
+
+<p>
+Brazil faces opportunities in green energy, infrastructure and digital innovation,
+while also confronting inflation, public debt and inequality.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Green Economy</h3>
+
+<p>
+Renewable energy and environmental sustainability may become major growth drivers.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Infrastructure</h3>
+
+<p>
+Investments in logistics and transportation are essential for competitiveness.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Digital Economy</h3>
+
+<p>
+AI, fintech and innovation ecosystems are expanding rapidly in Brazil.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="sources" class="fade">
+
+<div class="title">
+
+<h2>Official Sources</h2>
+
+<p>
+All data used in this project comes from internationally recognized institutions.
+</p>
+
+</div>
+
+<div class="sources">
+
+<div class="source-card">
+
+<h3>World Bank</h3>
+
+<a href="https://data.worldbank.org/country/brazil">
+https://data.worldbank.org/country/brazil
+</a>
+
+</div>
+
+<div class="source-card">
+
+<h3>IMF</h3>
+
+<a href="https://www.imf.org/en/countries/bra">
+https://www.imf.org/en/countries/bra
+</a>
+
+</div>
+
+<div class="source-card">
+
+<h3>OECD</h3>
+
+<a href="https://www.oecd.org">
+https://www.oecd.org
+</a>
+
+</div>
+
+<div class="source-card">
+
+<h3>Reuters</h3>
+
+<a href="https://www.reuters.com">
+https://www.reuters.com
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>Brazil Economic Outlook</h3>
+
+<p>
+Professional economic research and analysis project about Brazil.
+</p>
+
+</div>
+
+<div>
+
+<h3>Navigation</h3>
+
+<a href="#overview">Overview</a>
+
+<a href="#growth">GDP</a>
+
+<a href="#inflation">Inflation</a>
+
+<a href="#future">Future</a>
+
+</div>
+
+<div>
+
+<h3>Data Sources</h3>
+
+<p>World Bank</p>
+
+<p>IMF</p>
+
+<p>OECD</p>
+
+<p>Reuters</p>
+
+</div>
+
+</div>
+
+<div class="copy">
+
+© 2026 Brazil Economic Outlook - All Rights Reserved
+
+</div>
+
+</footer>
+
+<script>
+
+const ctx = document.getElementById('economyChart');
+
+new Chart(ctx, {
+
+type: 'line',
+
+data: {
+
+labels: ['2020','2021','2022','2023','2024','2025'],
+
+datasets: [
+
+{
+label:'Inflation %',
+data:[4.5,10.1,5.8,4.6,5.0,5.2],
+borderColor:'#38bdf8',
+backgroundColor:'rgba(56,189,248,0.15)',
+fill:true,
+tension:0.4
+},
+
+{
+label:'Selic Rate %',
+data:[2,9.25,13.75,11.75,10.5,10.75],
+borderColor:'#22c55e',
+backgroundColor:'rgba(34,197,94,0.15)',
+fill:true,
+tension:0.4
+}
+
+]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+legend:{
+labels:{
+color:'#ffffff'
+}
+}
+},
+
+scales:{
+
+x:{
+ticks:{
+color:'#cbd5e1'
+},
+grid:{
+color:'rgba(255,255,255,0.05)'
+}
+},
+
+y:{
+ticks:{
+color:'#cbd5e1'
+},
+grid:{
+color:'rgba(255,255,255,0.05)'
+}
+}
+
+}
+
+}
+
+});
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach((entry)=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+});
+
+document.querySelectorAll('.fade').forEach((el)=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
+```
